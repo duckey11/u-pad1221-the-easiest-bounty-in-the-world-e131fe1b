@@ -13,9 +13,9 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main():
-    created = not os.path.isdir(OUTPUT_DIR)
+    was_missing = not os.path.isdir(OUTPUT_DIR)
     os.makedirs(OUTPUT_DIR, mode=0o755, exist_ok=True)
-    if created:
+    if was_missing:
         # Only chmod a directory this run created itself; never
         # chmod a pre-existing directory (e.g. one the grader made).
         os.chmod(OUTPUT_DIR, 0o755)
